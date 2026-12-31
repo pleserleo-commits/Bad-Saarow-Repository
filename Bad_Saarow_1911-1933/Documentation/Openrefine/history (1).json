@@ -1,0 +1,820 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Beschreibung",
+    "expression": "grel:if(isBlank(value), \"\", value.replace(/\\s+/, \" \").match(/\\b(?:1[5-9]\\d{2}|20\\d{2})\\b/).join(\", \"))",
+    "onError": "set-to-blank",
+    "newColumnName": "Jahre_alle",
+    "columnInsertIndex": 4,
+    "description": "Create column Jahre_alle at index 4 based on column Beschreibung using expression grel:if(isBlank(value), \"\", value.replace(/\\s+/, \" \").match(/\\b(?:1[5-9]\\d{2}|20\\d{2})\\b/).join(\", \"))"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Beschreibung",
+    "expression": "grel:if(\n  isBlank(value),\n  \"\",\n  with(\n    value.split(\", \"),\n    arr,\n    join(\n      forEach(\n        arr.uniques(),\n        x,\n        x.trim()\n      ),\n      \", \"\n    )\n  )\n)",
+    "onError": "set-to-blank",
+    "newColumnName": "Jahre_eindeutig",
+    "columnInsertIndex": 4,
+    "description": "Create column Jahre_eindeutig at index 4 based on column Beschreibung using expression grel:if(\n  isBlank(value),\n  \"\",\n  with(\n    value.split(\", \"),\n    arr,\n    join(\n      forEach(\n        arr.uniques(),\n        x,\n        x.trim()\n      ),\n      \", \"\n    )\n  )\n)"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Jahre_eindeutig",
+    "description": "Remove column Jahre_eindeutig"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Beschreibung",
+    "expression": "grel:if not value:\n    return \"\"\nparts = [p.strip() for p in value.split(\",\") if p.strip()]\nseen = []\nfor p in parts:\n    if p not in seen:\n        seen.append(p)\nreturn \", \".join(seen)",
+    "onError": "set-to-blank",
+    "newColumnName": "Jahre_eindeutig",
+    "columnInsertIndex": 4,
+    "description": "Create column Jahre_eindeutig at index 4 based on column Beschreibung using expression grel:if not value:\n    return \"\"\nparts = [p.strip() for p in value.split(\",\") if p.strip()]\nseen = []\nfor p in parts:\n    if p not in seen:\n        seen.append(p)\nreturn \", \".join(seen)"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Jahre_eindeutig",
+    "description": "Remove column Jahre_eindeutig"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Beschreibung",
+    "expression": "grel:if(isBlank(value), \"nein\", \"ja\")",
+    "onError": "set-to-blank",
+    "newColumnName": "hat_Beschreibung",
+    "columnInsertIndex": 4,
+    "description": "Create column hat_Beschreibung at index 4 based on column Beschreibung using expression grel:if(isBlank(value), \"nein\", \"ja\")"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Jahre_alle",
+    "description": "Remove column Jahre_alle"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Beschreibung",
+    "expression": "grel:if(isBlank(value), \"\", value.replace(/\\s+/, \" \").match(/.*?\\b((?:1[5-9]\\d{2}|20\\d{2}))\\b.*/).join(\", \"))",
+    "onError": "set-to-blank",
+    "newColumnName": "Jahre_alle",
+    "columnInsertIndex": 4,
+    "description": "Create column Jahre_alle at index 4 based on column Beschreibung using expression grel:if(isBlank(value), \"\", value.replace(/\\s+/, \" \").match(/.*?\\b((?:1[5-9]\\d{2}|20\\d{2}))\\b.*/).join(\", \"))"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Jahre_alle",
+    "description": "Remove column Jahre_alle"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Beschreibung",
+    "expression": "jython:import re\n\nif not value:\n    return \"\"\n\ncleaned = re.sub(r'[„“\"().,;:!?–—-]', \" \", str(value))\ntokens = re.sub(r\"\\s+\", \" \", cleaned).strip().split(\" \")\npattern = re.compile(r\"^(?:1[5-9]\\d{2}|20\\d{2})(?:/(?:\\d{2}|\\d{4}))?$\")\n\nhits = [t for t in tokens if pattern.match(t)]\nreturn \", \".join(hits)",
+    "onError": "set-to-blank",
+    "newColumnName": "Jahre_und_Varianten",
+    "columnInsertIndex": 4,
+    "description": "Create column Jahre_und_Varianten at index 4 based on column Beschreibung using expression jython:import re\n\nif not value:\n    return \"\"\n\ncleaned = re.sub(r'[„“\"().,;:!?–—-]', \" \", str(value))\ntokens = re.sub(r\"\\s+\", \" \", cleaned).strip().split(\" \")\npattern = re.compile(r\"^(?:1[5-9]\\d{2}|20\\d{2})(?:/(?:\\d{2}|\\d{4}))?$\")\n\nhits = [t for t in tokens if pattern.match(t)]\nreturn \", \".join(hits)"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Beschreibung",
+    "expression": "jython:cells[\"Beschreibung\"].value",
+    "onError": "set-to-blank",
+    "newColumnName": "test",
+    "columnInsertIndex": 4,
+    "description": "Create column test at index 4 based on column Beschreibung using expression jython:cells[\"Beschreibung\"].value"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "test",
+    "description": "Remove column test"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Jahre_und_Varianten",
+    "description": "Remove column Jahre_und_Varianten"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Beschreibung",
+    "expression": "jython:return value",
+    "onError": "set-to-blank",
+    "newColumnName": "Jahreszahlen",
+    "columnInsertIndex": 4,
+    "description": "Create column Jahreszahlen at index 4 based on column Beschreibung using expression jython:return value"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Jahreszahlen",
+    "description": "Remove column Jahreszahlen"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Beschreibung",
+    "expression": "grel:if(isBlank(value), \"\", replace(value, /.*?(\\b\\d{4}(?:\\/\\d{2,4})?\\b).*?/, \"$1\"))",
+    "onError": "set-to-blank",
+    "newColumnName": "Jahre",
+    "columnInsertIndex": 4,
+    "description": "Create column Jahre at index 4 based on column Beschreibung using expression grel:if(isBlank(value), \"\", replace(value, /.*?(\\b\\d{4}(?:\\/\\d{2,4})?\\b).*?/, \"$1\"))"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Jahre",
+    "description": "Remove column Jahre"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Beschreibung",
+    "expression": "grel:if(isBlank(value), \"\", join(forEach(replaceChars(value, \".,;:!?()[]\\\"„“–—-\", \" \").split(\" \"), x, if(length(x) >= 4, x, \"\")), \" \").replace(/ +/, \" \").trim())",
+    "onError": "set-to-blank",
+    "newColumnName": "Jahre",
+    "columnInsertIndex": 4,
+    "description": "Create column Jahre at index 4 based on column Beschreibung using expression grel:if(isBlank(value), \"\", join(forEach(replaceChars(value, \".,;:!?()[]\\\"„“–—-\", \" \").split(\" \"), x, if(length(x) >= 4, x, \"\")), \" \").replace(/ +/, \" \").trim())"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Jahre",
+    "description": "Remove column Jahre"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Im Zeitraum 1911-33",
+    "expression": "grel:if(\n  isBlank(cells[\"Beschreibung\"].value),\n  \"unklar\",\n  if(\n    or(\n      contains(cells[\"Beschreibung\"].value, \"1911\"),\n      contains(cells[\"Beschreibung\"].value, \"1912\"),\n      contains(cells[\"Beschreibung\"].value, \"1913\"),\n      contains(cells[\"Beschreibung\"].value, \"1914\"),\n      contains(cells[\"Beschreibung\"].value, \"1915\"),\n      contains(cells[\"Beschreibung\"].value, \"1916\"),\n      contains(cells[\"Beschreibung\"].value, \"1917\"),\n      contains(cells[\"Beschreibung\"].value, \"1918\"),\n      contains(cells[\"Beschreibung\"].value, \"1919\"),\n      contains(cells[\"Beschreibung\"].value, \"1920\"),\n      contains(cells[\"Beschreibung\"].value, \"1921\"),\n      contains(cells[\"Beschreibung\"].value, \"1922\"),\n      contains(cells[\"Beschreibung\"].value, \"1923\"),\n      contains(cells[\"Beschreibung\"].value, \"1924\"),\n      contains(cells[\"Beschreibung\"].value, \"1925\"),\n      contains(cells[\"Beschreibung\"].value, \"1926\"),\n      contains(cells[\"Beschreibung\"].value, \"1927\"),\n      contains(cells[\"Beschreibung\"].value, \"1928\"),\n      contains(cells[\"Beschreibung\"].value, \"1929\"),\n      contains(cells[\"Beschreibung\"].value, \"1930\"),\n      contains(cells[\"Beschreibung\"].value, \"1931\"),\n      contains(cells[\"Beschreibung\"].value, \"1932\"),\n      contains(cells[\"Beschreibung\"].value, \"1933\")\n    ),\n    \"ja\",\n    \"nein\"\n  )\n)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column Im Zeitraum 1911-33 using expression grel:if(\n  isBlank(cells[\"Beschreibung\"].value),\n  \"unklar\",\n  if(\n    or(\n      contains(cells[\"Beschreibung\"].value, \"1911\"),\n      contains(cells[\"Beschreibung\"].value, \"1912\"),\n      contains(cells[\"Beschreibung\"].value, \"1913\"),\n      contains(cells[\"Beschreibung\"].value, \"1914\"),\n      contains(cells[\"Beschreibung\"].value, \"1915\"),\n      contains(cells[\"Beschreibung\"].value, \"1916\"),\n      contains(cells[\"Beschreibung\"].value, \"1917\"),\n      contains(cells[\"Beschreibung\"].value, \"1918\"),\n      contains(cells[\"Beschreibung\"].value, \"1919\"),\n      contains(cells[\"Beschreibung\"].value, \"1920\"),\n      contains(cells[\"Beschreibung\"].value, \"1921\"),\n      contains(cells[\"Beschreibung\"].value, \"1922\"),\n      contains(cells[\"Beschreibung\"].value, \"1923\"),\n      contains(cells[\"Beschreibung\"].value, \"1924\"),\n      contains(cells[\"Beschreibung\"].value, \"1925\"),\n      contains(cells[\"Beschreibung\"].value, \"1926\"),\n      contains(cells[\"Beschreibung\"].value, \"1927\"),\n      contains(cells[\"Beschreibung\"].value, \"1928\"),\n      contains(cells[\"Beschreibung\"].value, \"1929\"),\n      contains(cells[\"Beschreibung\"].value, \"1930\"),\n      contains(cells[\"Beschreibung\"].value, \"1931\"),\n      contains(cells[\"Beschreibung\"].value, \"1932\"),\n      contains(cells[\"Beschreibung\"].value, \"1933\")\n    ),\n    \"ja\",\n    \"nein\"\n  )\n)"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "ID-Nr.",
+    "newColumnName": "quell_objekt_id",
+    "description": "Rename column ID-Nr. to quell_objekt_id"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Bezeichnung",
+    "newColumnName": "titel_name",
+    "description": "Rename column Bezeichnung to titel_name"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Beschreibung",
+    "newColumnName": "beschreibung",
+    "description": "Rename column Beschreibung to beschreibung"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "expression": "grel:value",
+    "onError": "set-to-blank",
+    "newColumnName": "objekttyp",
+    "columnInsertIndex": 3,
+    "description": "Create column objekttyp at index 3 based on column titel_name using expression grel:value"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Lage",
+    "newColumnName": "ort_adresse",
+    "description": "Rename column Lage to ort_adresse"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Im Zeitraum 1911-33",
+    "newColumnName": "im_zeitraum_1911_33",
+    "description": "Rename column Im Zeitraum 1911-33 to im_zeitraum_1911_33"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Endjahr",
+    "expression": "grel:empty",
+    "onError": "set-to-blank",
+    "newColumnName": "infrastrukturachse",
+    "columnInsertIndex": 9,
+    "description": "Create column infrastrukturachse at index 9 based on column Endjahr using expression grel:empty"
+  },
+  {
+    "op": "core/recon",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "config": {
+      "mode": "standard-service",
+      "service": "https://wikidata.reconci.link/en/api",
+      "identifierSpace": "http://www.wikidata.org/entity/",
+      "schemaSpace": "http://www.wikidata.org/prop/direct/",
+      "type": {
+        "id": "Q41176",
+        "name": "building"
+      },
+      "autoMatch": true,
+      "batchSize": 10,
+      "columnDetails": [],
+      "limit": 0
+    },
+    "description": "Reconcile cells in column titel_name to type Q41176"
+  },
+  {
+    "op": "core/extend-reconciled-data",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "endpoint": "https://wikidata.reconci.link/en/api",
+    "identifierSpace": "http://www.wikidata.org/entity/",
+    "schemaSpace": "http://www.wikidata.org/prop/direct/",
+    "extension": {
+      "properties": [
+        {
+          "id": "P625",
+          "name": null
+        }
+      ]
+    },
+    "columnInsertIndex": 3,
+    "resultColumnNames": [
+      "coordinate location"
+    ],
+    "description": "Extend data at index 3 based on column titel_name"
+  },
+  {
+    "op": "core/extend-reconciled-data",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "endpoint": "https://wikidata.reconci.link/en/api",
+    "identifierSpace": "http://www.wikidata.org/entity/",
+    "schemaSpace": "http://www.wikidata.org/prop/direct/",
+    "extension": {
+      "properties": [
+        {
+          "id": "P571",
+          "name": null
+        }
+      ]
+    },
+    "columnInsertIndex": 3,
+    "resultColumnNames": [
+      "inception"
+    ],
+    "description": "Extend data at index 3 based on column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Scheune",
+    "judgment": "matched",
+    "match": {
+      "id": "Q41323547",
+      "name": "Scheune",
+      "types": [
+        "Q3947"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Scheune (Q41323547) for cells containing \"Scheune\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Gutsanlage Eibenhof mit Herrenhaus und Parkanlage, Kutscherwohnhaus mit Remise, Kleintierstall, Pferdestall, Eiskeller und Toranlage",
+    "judgment": "new",
+    "shareNewTopics": true,
+    "description": "Mark to create one single new item for all cells containing \"Gutsanlage Eibenhof mit Herrenhaus und Parkanlage, Kutscherwohnhaus mit Remise, Kleintierstall, Pferdestall, Eiskeller und Toranlage\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Landhaus Meier (Haus Lehmkühnen)",
+    "description": "Clear recon data for cells containing \"Landhaus Meier (Haus Lehmkühnen)\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Herrenhaus",
+    "judgment": "matched",
+    "match": {
+      "id": "Q996257",
+      "name": "Herrenhaus",
+      "types": [
+        "Q41176"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Herrenhaus (Q996257) for cells containing \"Herrenhaus\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Gutspark & Sanatoriumspark",
+    "description": "Clear recon data for cells containing \"Gutspark & Sanatoriumspark\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Kutscherhaus & Remise",
+    "judgment": "matched",
+    "match": {
+      "id": "Q98493643",
+      "name": "Kutscherhaus",
+      "types": [
+        "Q41176"
+      ],
+      "score": 77
+    },
+    "shareNewTopics": false,
+    "description": "Match item Kutscherhaus (Q98493643) for cells containing \"Kutscherhaus & Remise\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Stall",
+    "judgment": "matched",
+    "match": {
+      "id": "Q214252",
+      "name": "stable",
+      "types": [
+        ""
+      ],
+      "score": 50
+    },
+    "shareNewTopics": false,
+    "description": "Match item stable (Q214252) for cells containing \"Stall\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Bettenhaus / Erholungsheim",
+    "description": "Clear recon data for cells containing \"Bettenhaus / Erholungsheim\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Villengarten",
+    "judgment": "new",
+    "shareNewTopics": true,
+    "description": "Mark to create one single new item for all cells containing \"Villengarten\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Orgel",
+    "judgment": "matched",
+    "match": {
+      "id": "Q1823546",
+      "name": "Lichtton orgel",
+      "types": [
+        ""
+      ],
+      "score": 28
+    },
+    "shareNewTopics": false,
+    "description": "Match item Lichtton orgel (Q1823546) for cells containing \"Orgel\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Sommerhaus von Johannes R. Becher",
+    "description": "Clear recon data for cells containing \"Sommerhaus von Johannes R. Becher\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Toranlage",
+    "judgment": "matched",
+    "match": {
+      "id": "Q41399693",
+      "name": "Toranlage",
+      "types": [
+        "Q3947"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Toranlage (Q41399693) for cells containing \"Toranlage\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Wohn- und Geschäftshaus",
+    "judgment": "matched",
+    "match": {
+      "id": "Q41240692",
+      "name": "Wohn- und Geschäftshaus",
+      "types": [
+        "Q3947"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Wohn- und Geschäftshaus (Q41240692) for cells containing \"Wohn- und Geschäftshaus\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Pferdestall",
+    "judgment": "matched",
+    "match": {
+      "id": "Q1249995",
+      "name": "Livingstonscher Pferdestall",
+      "types": [
+        "Q41176"
+      ],
+      "score": 58
+    },
+    "shareNewTopics": false,
+    "description": "Match item Livingstonscher Pferdestall (Q1249995) for cells containing \"Pferdestall\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Eiskeller",
+    "judgment": "matched",
+    "match": {
+      "id": "Q3666499",
+      "name": "ice cellar",
+      "types": [
+        ""
+      ],
+      "score": 50
+    },
+    "shareNewTopics": false,
+    "description": "Match item ice cellar (Q3666499) for cells containing \"Eiskeller\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "„Demeterhaus“ mit Pergolen",
+    "description": "Clear recon data for cells containing \"„Demeterhaus“ mit Pergolen\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Hospiz zur Furche",
+    "description": "Clear recon data for cells containing \"Hospiz zur Furche\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Denkmal der Vereinigung der Verfolgten des Naziregimes (VVN), auf dem Waldfriedhof",
+    "description": "Clear recon data for cells containing \"Denkmal der Vereinigung der Verfolgten des Naziregimes (VVN), auf dem Waldfriedhof\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Künstlerhaus (Thorak-Haus)",
+    "description": "Clear recon data for cells containing \"Künstlerhaus (Thorak-Haus)\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Wohnhaus",
+    "judgment": "matched",
+    "match": {
+      "id": "Q1394229",
+      "name": "Wohnhaus",
+      "types": [
+        "Q41176"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Wohnhaus (Q1394229) for cells containing \"Wohnhaus\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Wasserturm",
+    "judgment": "matched",
+    "match": {
+      "id": "Q2551655",
+      "name": "Wasserturm",
+      "types": [
+        "Q274153",
+        "Q2532203"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Wasserturm (Q2551655) for cells containing \"Wasserturm\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Landhaus mit Gartenanlage",
+    "judgment": "matched",
+    "match": {
+      "id": "Q41223217",
+      "name": "Ehem. Bauernhaus",
+      "types": [
+        "Q3947"
+      ],
+      "score": 45
+    },
+    "shareNewTopics": false,
+    "description": "Match item Ehem. Bauernhaus (Q41223217) for cells containing \"Landhaus mit Gartenanlage\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Schuppen",
+    "judgment": "matched",
+    "match": {
+      "id": "Q98496357",
+      "name": "Schuppen",
+      "types": [
+        "Q721931"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Schuppen (Q98496357) for cells containing \"Schuppen\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Garage",
+    "judgment": "matched",
+    "match": {
+      "id": "Q26424658",
+      "name": "Garage",
+      "types": [
+        "Q22733"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Garage (Q26424658) for cells containing \"Garage\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Postgebäude mit Wohnhaus für Beamte, Stallgebäude, Wagenschuppen, straßenseitiger Grundstückseinfriedung und Hofpflasterung",
+    "judgment": "matched",
+    "match": {
+      "id": "Q143116336",
+      "name": "Postgebäude Bad Saarow",
+      "types": [
+        "Q35054"
+      ],
+      "score": 29
+    },
+    "shareNewTopics": false,
+    "description": "Match item Postgebäude Bad Saarow (Q143116336) for cells containing \"Postgebäude mit Wohnhaus für Beamte, Stallgebäude, Wagenschuppen, straßenseitiger Grundstückseinfriedung und Hofpflasterung\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Mietwohnhaus",
+    "judgment": "matched",
+    "match": {
+      "id": "Q41240511",
+      "name": "Mietshaus",
+      "types": [
+        "Q3947"
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Mietshaus (Q41240511) for cells containing \"Mietwohnhaus\" in column titel_name"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "coordinate location",
+    "description": "Remove column coordinate location"
+  },
+  {
+    "op": "core/extend-reconciled-data",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "endpoint": "https://wikidata.reconci.link/en/api",
+    "identifierSpace": "http://www.wikidata.org/entity/",
+    "schemaSpace": "http://www.wikidata.org/prop/direct/",
+    "extension": {
+      "properties": [
+        {
+          "id": "P625",
+          "name": null
+        }
+      ]
+    },
+    "columnInsertIndex": 3,
+    "resultColumnNames": [
+      "coordinate location"
+    ],
+    "description": "Extend data at index 3 based on column titel_name"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "inception",
+    "description": "Remove column inception"
+  },
+  {
+    "op": "core/extend-reconciled-data",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "endpoint": "https://wikidata.reconci.link/en/api",
+    "identifierSpace": "http://www.wikidata.org/entity/",
+    "schemaSpace": "http://www.wikidata.org/prop/direct/",
+    "extension": {
+      "properties": [
+        {
+          "id": "P571",
+          "name": null
+        }
+      ]
+    },
+    "columnInsertIndex": 3,
+    "resultColumnNames": [
+      "inception"
+    ],
+    "description": "Extend data at index 3 based on column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Bahnhofsanlage mit Empfangsgebäude, Kolonnaden, Seitenflügeln, Vorplatz und Apotheke (Bahnhofsplatz 1)",
+    "description": "Clear recon data for cells containing \"Bahnhofsanlage mit Empfangsgebäude, Kolonnaden, Seitenflügeln, Vorplatz und Apotheke (Bahnhofsplatz 1)\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Dorfkirche Pieskow mit Altaraufsatz von Daniel Schultz",
+    "description": "Clear recon data for cells containing \"Dorfkirche Pieskow mit Altaraufsatz von Daniel Schultz\" in column titel_name"
+  }
+]

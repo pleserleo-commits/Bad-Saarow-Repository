@@ -1,0 +1,180 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Laufzeit",
+    "expression": "grel:if(contains(value, \"ohne Datum\"), \"\", get(value.match(/.*?\\b(\\d{4})\\b.*/), 0))",
+    "onError": "set-to-blank",
+    "newColumnName": "Startjahr_extract",
+    "columnInsertIndex": 3,
+    "description": "Create column Startjahr_extract at index 3 based on column Laufzeit using expression grel:if(contains(value, \"ohne Datum\"), \"\", get(value.match(/.*?\\b(\\d{4})\\b.*/), 0))"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Laufzeit",
+    "expression": "grel:if(contains(value, \"ohne Datum\"), \"\", get(value.match(/.*\\b(\\d{4})\\b.*/), 0))",
+    "onError": "set-to-blank",
+    "newColumnName": "Endjahr_extract",
+    "columnInsertIndex": 3,
+    "description": "Create column Endjahr_extract at index 3 based on column Laufzeit using expression grel:if(contains(value, \"ohne Datum\"), \"\", get(value.match(/.*\\b(\\d{4})\\b.*/), 0))"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Startjahr",
+    "description": "Remove column Startjahr"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Endjahr",
+    "description": "Remove column Endjahr"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Im Zeitraum 1911-33",
+    "description": "Remove column Im Zeitraum 1911-33"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Laufzeit",
+    "expression": "grel:if(contains(value, \"ohne Datum\"), \"\", get(value.match(/.*?\\b(\\d{4})\\b.*/), 0))",
+    "onError": "set-to-blank",
+    "newColumnName": "Startjahr",
+    "columnInsertIndex": 3,
+    "description": "Create column Startjahr at index 3 based on column Laufzeit using expression grel:if(contains(value, \"ohne Datum\"), \"\", get(value.match(/.*?\\b(\\d{4})\\b.*/), 0))"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Laufzeit",
+    "expression": "grel:if(contains(value, \"ohne Datum\"), \"\", get(value.match(/.*\\b(\\d{4})\\b.*/), 0))",
+    "onError": "set-to-blank",
+    "newColumnName": "Endjahr",
+    "columnInsertIndex": 3,
+    "description": "Create column Endjahr at index 3 based on column Laufzeit using expression grel:if(contains(value, \"ohne Datum\"), \"\", get(value.match(/.*\\b(\\d{4})\\b.*/), 0))"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Startjahr",
+    "expression": "grel:with(\n  cells[\"Startjahr\"].value.toNumber(),\n  s,\n  with(\n    if(isBlank(cells[\"Endjahr\"].value), s, cells[\"Endjahr\"].value.toNumber()),\n    e,\n    if(\n      isNull(s),\n      \"unklar\",\n      if(and(s <= 1933, e >= 1911), \"ja\", \"nein\")\n    )\n  )\n)",
+    "onError": "set-to-blank",
+    "newColumnName": "Im Zeitraum 1911-33",
+    "columnInsertIndex": 5,
+    "description": "Create column Im Zeitraum 1911-33 at index 5 based on column Startjahr using expression grel:with(\n  cells[\"Startjahr\"].value.toNumber(),\n  s,\n  with(\n    if(isBlank(cells[\"Endjahr\"].value), s, cells[\"Endjahr\"].value.toNumber()),\n    e,\n    if(\n      isNull(s),\n      \"unklar\",\n      if(and(s <= 1933, e >= 1911), \"ja\", \"nein\")\n    )\n  )\n)"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Endjahr_extract",
+    "description": "Remove column Endjahr_extract"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "Startjahr_extract",
+    "description": "Remove column Startjahr_extract"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Signatur",
+    "newColumnName": "quell_objekt_id",
+    "description": "Rename column Signatur to quell_objekt_id"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Titel",
+    "newColumnName": "titel_name",
+    "description": "Rename column Titel to titel_name"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Nr",
+    "expression": "grel:empty",
+    "onError": "set-to-blank",
+    "newColumnName": "beschreibung",
+    "columnInsertIndex": 1,
+    "description": "Create column beschreibung at index 1 based on column Nr using expression grel:empty"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "expression": "grel:empty",
+    "onError": "set-to-blank",
+    "newColumnName": "objekttyp",
+    "columnInsertIndex": 3,
+    "description": "Create column objekttyp at index 3 based on column titel_name using expression grel:empty"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "expression": "grel:value",
+    "onError": "set-to-blank",
+    "newColumnName": "ort_adresse",
+    "columnInsertIndex": 3,
+    "description": "Create column ort_adresse at index 3 based on column titel_name using expression grel:value"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "ort_adresse",
+    "description": "Remove column ort_adresse"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "expression": "grel:empty",
+    "onError": "set-to-blank",
+    "newColumnName": "ort_adresse",
+    "columnInsertIndex": 3,
+    "description": "Create column ort_adresse at index 3 based on column titel_name using expression grel:empty"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Im Zeitraum 1911-33",
+    "newColumnName": "im_zeitraum_1911_33",
+    "description": "Rename column Im Zeitraum 1911-33 to im_zeitraum_1911_33"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "objekttyp",
+    "expression": "grel:empty",
+    "onError": "set-to-blank",
+    "newColumnName": "infrastrukturachse",
+    "columnInsertIndex": 5,
+    "description": "Create column infrastrukturachse at index 5 based on column objekttyp using expression grel:empty"
+  }
+]

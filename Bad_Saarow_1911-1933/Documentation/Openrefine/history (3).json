@@ -1,0 +1,550 @@
+[
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Im Zeitraum 1911-33",
+    "expression": "grel:if(isBlank(value), \"unklar\", value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column Im Zeitraum 1911-33 using expression grel:if(isBlank(value), \"unklar\", value)"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "item",
+    "newColumnName": "quell_objekt_id",
+    "description": "Rename column item to quell_objekt_id"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "itemLabel",
+    "newColumnName": "titel_name",
+    "description": "Rename column itemLabel to titel_name"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "itemDescription",
+    "newColumnName": "beschreibung",
+    "description": "Rename column itemDescription to beschreibung"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "typLabel",
+    "newColumnName": "objekttyp",
+    "description": "Rename column typLabel to objekttyp"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "expression": "grel:value",
+    "onError": "set-to-blank",
+    "newColumnName": "ort_adresse",
+    "columnInsertIndex": 2,
+    "description": "Create column ort_adresse at index 2 based on column titel_name using expression grel:value"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Im Zeitraum 1911-33",
+    "newColumnName": "im_zeitraum_1911_33",
+    "description": "Rename column Im Zeitraum 1911-33 to im_zeitraum_1911_33"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "article",
+    "expression": "grel:empty",
+    "onError": "set-to-blank",
+    "newColumnName": "infrastrukturachse",
+    "columnInsertIndex": 8,
+    "description": "Create column infrastrukturachse at index 8 based on column article using expression grel:empty"
+  },
+  {
+    "op": "core/recon",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "config": {
+      "mode": "standard-service",
+      "service": "https://wikidata.reconci.link/en/api",
+      "identifierSpace": "http://www.wikidata.org/entity/",
+      "schemaSpace": "http://www.wikidata.org/prop/direct/",
+      "autoMatch": true,
+      "batchSize": 10,
+      "columnDetails": [],
+      "limit": 0
+    },
+    "description": "Reconcile cells in column titel_name to type null"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Ahornallee",
+    "description": "Clear recon data for cells containing \"Ahornallee\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Akazienweg",
+    "description": "Clear recon data for cells containing \"Akazienweg\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Alte Dorfstraße",
+    "description": "Clear recon data for cells containing \"Alte Dorfstraße\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Alte Eichen",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523344",
+      "name": "Alte Eichen",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Alte Eichen (Q101523344) for cells containing \"Alte Eichen\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Alte Fürstenwalder Straße",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523346",
+      "name": "Alte Fürstenwalder Straße",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Alte Fürstenwalder Straße (Q101523346) for cells containing \"Alte Fürstenwalder Straße\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Alte Straße",
+    "description": "Clear recon data for cells containing \"Alte Straße\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Birkengrund",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523356",
+      "name": "Am Birkengrund",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Am Birkengrund (Q101523356) for cells containing \"Am Birkengrund\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Dachsberg",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523359",
+      "name": "Am Dachsberg",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Am Dachsberg (Q101523359) for cells containing \"Am Dachsberg\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Dorfberg",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523367",
+      "name": "Am Dorfberg",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Am Dorfberg (Q101523367) for cells containing \"Am Dorfberg\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Dudel",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523369",
+      "name": "Am Dudel",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Am Dudel (Q101523369) for cells containing \"Am Dudel\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Forst",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523372",
+      "name": "Am Forst",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Am Forst (Q101523372) for cells containing \"Am Forst\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Fuchsbau",
+    "description": "Clear recon data for cells containing \"Am Fuchsbau\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Golfplatz",
+    "description": "Clear recon data for cells containing \"Am Golfplatz\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Graben",
+    "description": "Clear recon data for cells containing \"Am Graben\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Weinberg",
+    "description": "Clear recon data for cells containing \"Am Weinberg\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Güterbahnhof",
+    "description": "Clear recon data for cells containing \"Am Güterbahnhof\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Karpfenteich",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523382",
+      "name": "Am Karpfenteich",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Am Karpfenteich (Q101523382) for cells containing \"Am Karpfenteich\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Amselweg",
+    "description": "Clear recon data for cells containing \"Amselweg\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Dorfstraße",
+    "description": "Clear recon data for cells containing \"Dorfstraße\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Chausseestraße",
+    "description": "Clear recon data for cells containing \"Chausseestraße\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Zum Weinberg",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523725",
+      "name": "Zum Weinberg",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Zum Weinberg (Q101523725) for cells containing \"Zum Weinberg\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Birkenring",
+    "description": "Clear recon data for cells containing \"Birkenring\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Am Kurpark",
+    "description": "Clear recon data for cells containing \"Am Kurpark\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Diensdorfer Straße",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523428",
+      "name": "Diensdorfer Straße",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Diensdorfer Straße (Q101523428) for cells containing \"Diensdorfer Straße\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Geschwister-Scholl-Straße",
+    "description": "Clear recon data for cells containing \"Geschwister-Scholl-Straße\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Birkenweg",
+    "description": "Clear recon data for cells containing \"Birkenweg\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Wendenstraße",
+    "description": "Clear recon data for cells containing \"Wendenstraße\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "Hermann-Duncker-Straße",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523605",
+      "name": "Hermann-Duncker-Straße",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Hermann-Duncker-Straße (Q101523605) for cells containing \"Hermann-Duncker-Straße\" in column titel_name"
+  },
+  {
+    "op": "core/recon-use-values-as-identifiers",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "quell_objekt_id",
+    "service": "https://wikidata.reconci.link/en/api",
+    "identifierSpace": "http://www.wikidata.org/entity/",
+    "schemaSpace": "http://www.wikidata.org/prop/direct/",
+    "description": "Use values as reconciliation identifiers in column quell_objekt_id"
+  },
+  {
+    "op": "core/extend-reconciled-data",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "quell_objekt_id",
+    "endpoint": "https://wikidata.reconci.link/en/api",
+    "identifierSpace": "http://www.wikidata.org/entity/",
+    "schemaSpace": "http://www.wikidata.org/prop/direct/",
+    "extension": {
+      "properties": [
+        {
+          "id": "P625",
+          "name": "coordinate location"
+        }
+      ]
+    },
+    "columnInsertIndex": 1,
+    "resultColumnNames": [
+      "coordinate location"
+    ],
+    "description": "Extend data at index 1 based on column quell_objekt_id"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "coord",
+    "description": "Remove column coord"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "baujahr",
+    "description": "Remove column baujahr"
+  },
+  {
+    "op": "core/extend-reconciled-data",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "quell_objekt_id",
+    "endpoint": "https://wikidata.reconci.link/en/api",
+    "identifierSpace": "http://www.wikidata.org/entity/",
+    "schemaSpace": "http://www.wikidata.org/prop/direct/",
+    "extension": {
+      "properties": [
+        {
+          "id": "P571",
+          "name": "inception"
+        }
+      ]
+    },
+    "columnInsertIndex": 1,
+    "resultColumnNames": [
+      "inception"
+    ],
+    "description": "Extend data at index 1 based on column quell_objekt_id"
+  }
+]

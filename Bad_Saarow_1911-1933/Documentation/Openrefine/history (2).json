@@ -1,0 +1,451 @@
+[
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Im Zeitraum 1911-33",
+    "expression": "grel:if(\n  isBlank(cells[\"Beschreibung\"].value),\n  \"unklar\",\n  if(\n    or(\n      contains(cells[\"Beschreibung\"].value, \"1911\"),\n      contains(cells[\"Beschreibung\"].value, \"1912\"),\n      contains(cells[\"Beschreibung\"].value, \"1913\"),\n      contains(cells[\"Beschreibung\"].value, \"1914\"),\n      contains(cells[\"Beschreibung\"].value, \"1915\"),\n      contains(cells[\"Beschreibung\"].value, \"1916\"),\n      contains(cells[\"Beschreibung\"].value, \"1917\"),\n      contains(cells[\"Beschreibung\"].value, \"1918\"),\n      contains(cells[\"Beschreibung\"].value, \"1919\"),\n      contains(cells[\"Beschreibung\"].value, \"1920\"),\n      contains(cells[\"Beschreibung\"].value, \"1921\"),\n      contains(cells[\"Beschreibung\"].value, \"1922\"),\n      contains(cells[\"Beschreibung\"].value, \"1923\"),\n      contains(cells[\"Beschreibung\"].value, \"1924\"),\n      contains(cells[\"Beschreibung\"].value, \"1925\"),\n      contains(cells[\"Beschreibung\"].value, \"1926\"),\n      contains(cells[\"Beschreibung\"].value, \"1927\"),\n      contains(cells[\"Beschreibung\"].value, \"1928\"),\n      contains(cells[\"Beschreibung\"].value, \"1929\"),\n      contains(cells[\"Beschreibung\"].value, \"1930\"),\n      contains(cells[\"Beschreibung\"].value, \"1931\"),\n      contains(cells[\"Beschreibung\"].value, \"1932\"),\n      contains(cells[\"Beschreibung\"].value, \"1933\")\n    ),\n    \"ja\",\n    \"nein\"\n  )\n)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column Im Zeitraum 1911-33 using expression grel:if(\n  isBlank(cells[\"Beschreibung\"].value),\n  \"unklar\",\n  if(\n    or(\n      contains(cells[\"Beschreibung\"].value, \"1911\"),\n      contains(cells[\"Beschreibung\"].value, \"1912\"),\n      contains(cells[\"Beschreibung\"].value, \"1913\"),\n      contains(cells[\"Beschreibung\"].value, \"1914\"),\n      contains(cells[\"Beschreibung\"].value, \"1915\"),\n      contains(cells[\"Beschreibung\"].value, \"1916\"),\n      contains(cells[\"Beschreibung\"].value, \"1917\"),\n      contains(cells[\"Beschreibung\"].value, \"1918\"),\n      contains(cells[\"Beschreibung\"].value, \"1919\"),\n      contains(cells[\"Beschreibung\"].value, \"1920\"),\n      contains(cells[\"Beschreibung\"].value, \"1921\"),\n      contains(cells[\"Beschreibung\"].value, \"1922\"),\n      contains(cells[\"Beschreibung\"].value, \"1923\"),\n      contains(cells[\"Beschreibung\"].value, \"1924\"),\n      contains(cells[\"Beschreibung\"].value, \"1925\"),\n      contains(cells[\"Beschreibung\"].value, \"1926\"),\n      contains(cells[\"Beschreibung\"].value, \"1927\"),\n      contains(cells[\"Beschreibung\"].value, \"1928\"),\n      contains(cells[\"Beschreibung\"].value, \"1929\"),\n      contains(cells[\"Beschreibung\"].value, \"1930\"),\n      contains(cells[\"Beschreibung\"].value, \"1931\"),\n      contains(cells[\"Beschreibung\"].value, \"1932\"),\n      contains(cells[\"Beschreibung\"].value, \"1933\")\n    ),\n    \"ja\",\n    \"nein\"\n  )\n)"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Startjahr",
+    "expression": "jython:import re\ndesc = cells[\"Beschreibung\"].value or \"\"\nyears = [int(y) for y in re.findall(r\"\\b(?:1[4-9]\\d{2}|20\\d{2})\\b\", desc) if 1911 <= int(y) <= 1933]\nreturn str(min(years)) if years else \"\"",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column Startjahr using expression jython:import re\ndesc = cells[\"Beschreibung\"].value or \"\"\nyears = [int(y) for y in re.findall(r\"\\b(?:1[4-9]\\d{2}|20\\d{2})\\b\", desc) if 1911 <= int(y) <= 1933]\nreturn str(min(years)) if years else \"\""
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Endjahr",
+    "expression": "jython:import re\ndesc = cells[\"Beschreibung\"].value or \"\"\nyears = [int(y) for y in re.findall(r\"\\b(?:1[4-9]\\d{2}|20\\d{2})\\b\", desc) if 1911 <= int(y) <= 1933]\nreturn str(max(years)) if years else \"\"",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column Endjahr using expression jython:import re\ndesc = cells[\"Beschreibung\"].value or \"\"\nyears = [int(y) for y in re.findall(r\"\\b(?:1[4-9]\\d{2}|20\\d{2})\\b\", desc) if 1911 <= int(y) <= 1933]\nreturn str(max(years)) if years else \"\""
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Endjahr",
+    "expression": "grel:return value",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column Endjahr using expression grel:return value"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "ID/ Name",
+    "newColumnName": "quell_objekt_id",
+    "description": "Rename column ID/ Name to quell_objekt_id"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "quell_objekt_id",
+    "expression": "grel:value",
+    "onError": "set-to-blank",
+    "newColumnName": "titel_name",
+    "columnInsertIndex": 1,
+    "description": "Create column titel_name at index 1 based on column quell_objekt_id using expression grel:value"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Beschreibung",
+    "newColumnName": "beschreibung",
+    "description": "Rename column Beschreibung to beschreibung"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Bezeichnung",
+    "newColumnName": "objekttyp",
+    "description": "Rename column Bezeichnung to objekttyp"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Lage",
+    "newColumnName": "ort_adresse",
+    "description": "Rename column Lage to ort_adresse"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "Im Zeitraum 1911-33",
+    "newColumnName": "im_zeitraum_1911_33",
+    "description": "Rename column Im Zeitraum 1911-33 to im_zeitraum_1911_33"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "Endjahr",
+    "expression": "grel:empty",
+    "onError": "set-to-blank",
+    "newColumnName": "infrastrukturachse",
+    "columnInsertIndex": 7,
+    "description": "Create column infrastrukturachse at index 7 based on column Endjahr using expression grel:empty"
+  },
+  {
+    "op": "core/recon",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "config": {
+      "mode": "standard-service",
+      "service": "https://wikidata.reconci.link/en/api",
+      "identifierSpace": "http://www.wikidata.org/entity/",
+      "schemaSpace": "http://www.wikidata.org/prop/direct/",
+      "type": {
+        "id": "Q13442814",
+        "name": "scholarly article"
+      },
+      "autoMatch": true,
+      "batchSize": 10,
+      "columnDetails": [],
+      "limit": 0
+    },
+    "description": "Reconcile cells in column titel_name to type Q13442814"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "2 - DUDEL",
+    "description": "Clear recon data for cells containing \"2 - DUDEL\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "3 - ALTE EICHEN",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523344",
+      "name": "Alte Eichen",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Alte Eichen (Q101523344) for cells containing \"3 - ALTE EICHEN\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "1 - ANNENHOF",
+    "judgment": "matched",
+    "match": {
+      "id": "Q16267217",
+      "name": "Annenhof (Bad Saarow)",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Annenhof (Bad Saarow) (Q16267217) for cells containing \"1 - ANNENHOF\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "4 - MARIENHÖHE (Gut Marienhöhe)",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523627",
+      "name": "Marienhöhe",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Marienhöhe (Q101523627) for cells containing \"4 - MARIENHÖHE (Gut Marienhöhe)\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "5 - MECKERNDORF",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101523632",
+      "name": "Meckerndorfer Straße",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Meckerndorfer Straße (Q101523632) for cells containing \"5 - MECKERNDORF\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "9 - PETERSDORF BEI SAAROW-PIESKOW",
+    "judgment": "matched",
+    "match": {
+      "id": "Q254967",
+      "name": "Petersdorf",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Petersdorf (Q254967) for cells containing \"9 - PETERSDORF BEI SAAROW-PIESKOW\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "10 - PIESKOW",
+    "judgment": "matched",
+    "match": {
+      "id": "Q101525427",
+      "name": "Pieskow",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Pieskow (Q101525427) for cells containing \"10 - PIESKOW\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "11 - PIESKOW (Verweis)",
+    "judgment": "matched",
+    "match": {
+      "id": "Q19298592",
+      "name": "Pieskow",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Pieskow (Q19298592) for cells containing \"11 - PIESKOW (Verweis)\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "14 - SAAROW",
+    "judgment": "matched",
+    "match": {
+      "id": "Q49421",
+      "name": "Bad Saarow",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Bad Saarow (Q49421) for cells containing \"14 - SAAROW\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "17 - BAD SAAROW-PIESKOW",
+    "judgment": "matched",
+    "match": {
+      "id": "Q108534483",
+      "name": "Bad Saarow-Pieskow railway stop",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Bad Saarow-Pieskow railway stop (Q108534483) for cells containing \"17 - BAD SAAROW-PIESKOW\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "17 - BAD SAAROW-PIESKOW",
+    "judgment": "matched",
+    "match": {
+      "id": "Q49421",
+      "name": "Bad Saarow",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Bad Saarow (Q49421) for cells containing \"17 - BAD SAAROW-PIESKOW\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "18 - SILBERBERG",
+    "judgment": "matched",
+    "match": {
+      "id": "Q2285729",
+      "name": "Silberberg",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Silberberg (Q2285729) for cells containing \"18 - SILBERBERG\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "18 - SILBERBERG",
+    "description": "Clear recon data for cells containing \"18 - SILBERBERG\" in column titel_name"
+  },
+  {
+    "op": "core/recon-judge-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "19 - THERESIENHOF",
+    "judgment": "matched",
+    "match": {
+      "id": "Q15972985",
+      "name": "Theresienhof (Bad Saarow)",
+      "types": [
+        ""
+      ],
+      "score": 100
+    },
+    "shareNewTopics": false,
+    "description": "Match item Theresienhof (Bad Saarow) (Q15972985) for cells containing \"19 - THERESIENHOF\" in column titel_name"
+  },
+  {
+    "op": "core/recon-clear-similar-cells",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "titel_name",
+    "similarValue": "20 - VIERIG",
+    "description": "Clear recon data for cells containing \"20 - VIERIG\" in column titel_name"
+  },
+  {
+    "op": "core/extend-reconciled-data",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "endpoint": "https://wikidata.reconci.link/en/api",
+    "identifierSpace": "http://www.wikidata.org/entity/",
+    "schemaSpace": "http://www.wikidata.org/prop/direct/",
+    "extension": {
+      "properties": [
+        {
+          "id": "P625",
+          "name": null
+        }
+      ]
+    },
+    "columnInsertIndex": 2,
+    "resultColumnNames": [
+      "coordinate location"
+    ],
+    "description": "Extend data at index 2 based on column titel_name"
+  },
+  {
+    "op": "core/extend-reconciled-data",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "titel_name",
+    "endpoint": "https://wikidata.reconci.link/en/api",
+    "identifierSpace": "http://www.wikidata.org/entity/",
+    "schemaSpace": "http://www.wikidata.org/prop/direct/",
+    "extension": {
+      "properties": [
+        {
+          "id": "P571",
+          "name": null
+        }
+      ]
+    },
+    "columnInsertIndex": 2,
+    "resultColumnNames": [
+      "inception"
+    ],
+    "description": "Extend data at index 2 based on column titel_name"
+  }
+]
